@@ -35,7 +35,7 @@ void setup() {
   Serial.begin(921600);
   Serial.setTimeout(3000); // readBytes timeout in ms
   while (!Serial) delay(10);
-  // One-time ready message (remove if interfering)
+  
   Serial.println("ESP32 ready");
   // Keep PRNG deterministic; prng_state already seeded
 }
