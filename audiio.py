@@ -1,5 +1,4 @@
-# python_minimal_optionA.py
-# Requires: pip install sounddevice pyserial numpy
+
 import sounddevice as sd
 import numpy as np
 import serial, time, wave, sys, os
@@ -8,7 +7,7 @@ import serial, time, wave, sys, os
 FS = 16000
 FRAME_SIZE = 320
 BYTES = FRAME_SIZE * 4
-PORT = 'COM7'        # <-- set your ESP32 COM port or /dev/ttyUSB0
+PORT = 'COM7'       
 BAUD = 921600
 TIMEOUT = 3.0        # seconds for read timeout
 DURATION = 3         # seconds to record
