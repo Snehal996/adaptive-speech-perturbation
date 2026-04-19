@@ -3,16 +3,12 @@ clear;
 close all;
 
 
-
-% Adaptive Speech Perturbation
-
-
 %% reading input signal 
 [x, fs] = audioread('my_voice.wav');
 x = x(:,1);
 x = x / max(abs(x));
 
-%%setting samples and frames(sample rate -20ms)
+%%setting samples and frames(sample rate -20ms) for esp standards
 frameSize = round(0.020 * fs);        
 numFrames = floor(length(x) / frameSize);
 x         = x(1 : numFrames * frameSize);
@@ -83,9 +79,9 @@ fprintf('  RESULTS\n');
 
 fprintf('  MSE  Scrambled : %.6f\n',   mse_scr);
 fprintf('  MSE  Recovered : %.6f\n',   mse_rec);
-fprintf('  SNR  Scrambled : %6.2f dB  [LOW  = secure]\n', snr_scr);
-fprintf('  SNR  Recovered : %6.2f dB  [HIGH = good]\n',   snr_rec);
-if     snr_rec > 15, fprintf('  Quality : GOOD\n');
+fprintf('  SNR  Scrambled : %6.2f dB  \n', snr_scr);
+fprintf('  SNR  Recovered : %6.2f dB \n',   snr_rec);
+if     snr_rec > 15, fprintf('  Quality : GOOD\n'); 
 elseif snr_rec >  8, fprintf('  Quality : ACCEPTABLE\n');
 else,                fprintf('  Quality : POOR\n');
 end
@@ -112,7 +108,7 @@ xlabel('Samples'); ylabel('Amplitude');
 sgtitle(sprintf('Secure Voice | SNR Recovered = %.1f dB', snr_rec), ...
         'FontSize', 13, 'FontWeight', 'bold');
 
-%% Spectrogram plots (manual - no toolbox needed)
+%% Spectrogram plots
 figure('Name', 'Spectrogram Comparison', 'Position', [100 100 1100 600]);
 
 subplot(3,1,1);
